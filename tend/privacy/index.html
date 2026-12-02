@@ -122,53 +122,46 @@
         本アプリにはユーザーアカウント機能やクラウド同期機能はありません。
       </p>
 
-      <h3>iOS 1.0.1 (9)のみについて</h3>
-      <p>iOS 1.0.1 (9)のみは広告を表示せず、Google Mobile Ads SDKおよびUMP SDKを組み込んでいません。広告要求とPublisher first-party IDの生成経路を除外しています。本アプリから当社または広告事業者へ、お手入れ記録、識別子、位置情報、操作情報、診断情報を送信する機能はありません。他社のアプリ・ウェブサイトをまたぐトラッキングを行わず、ATT許可画面を表示しません。通知は端末上でスケジュールし、プッシュ通知トークンを取得しません。</p>
-
-      <h3>iOS 1.0.1 Build 10以降の広告について</h3>
-      <p>このiOS版はGoogle AdMobのバナー広告を表示します。すべてのバナー要求で非パーソナライズ広告（NPA）を指定し、Publisher first-party IDをアプリ起動時に無効化します。UMPによって広告要求が許可された場合のみ広告SDKを初期化・広告要求します。必要な地域では同意・拒否・変更の選択肢を提供します。</p>
-      <p>Google Mobile Ads SDKおよびUMPは、広告配信・測定・不正防止・分析・同意管理のため、おおよその位置情報、端末等の識別子、広告データ、アプリ操作、クラッシュ・性能・その他の診断情報を収集・共有する場合があります。NPAおよびPublisher first-party ID無効化は、すべての識別子の収集・共有を停止する設定ではありません。Googleおよび広告パートナーによるデータの取り扱いは、それぞれのプライバシーポリシーに従います。</p>
-
-      <h3>3. Android版・旧iOS版の広告について</h3>
+      <h3>3. 広告と広告関連データ</h3>
       <p>
-        Android版およびiOS 1.0.1 (8)以前では、広告配信のためにGoogle AdMobを利用します。
-        Google Mobile Ads SDKは、広告配信、広告効果測定、分析、不正行為防止等の目的で、
-        以下のような情報を自動的に収集・処理する場合があります。
+        Android版とiOS版は、Google AdMobのバナー広告を利用します。
+        <strong>iOS版</strong>では、ATTの選択にかかわらず、すべてのバナー広告リクエストで非パーソナライズ広告（NPA）を指定し、アプリの起動時にPublisher first-party IDを無効化します。
+      </p>
+      <p>
+        Google Mobile Ads SDKやGoogle User Messaging Platform（UMP）は、広告配信、広告効果測定、分析、不正行為防止、同意管理などのため、
+        次のような情報を収集・処理・共有する場合があります。
       </p>
       <ul>
         <li>IPアドレス</li>
         <li>端末または広告に関連する識別子</li>
         <li>アプリの起動や操作等の利用情報</li>
         <li>広告の表示や操作に関する情報</li>
-        <li>アプリやSDKの動作・診断情報</li>
-        <li>IPアドレスから推定されるおおまかな位置情報</li>
+        <li>アプリやSDKのクラッシュ、パフォーマンス、その他の診断情報</li>
+        <li>おおまかな位置情報（IPアドレスから推定される情報など）</li>
       </ul>
       <p>
-        Google Mobile Ads SDKによるデータの取り扱いについては、
-        Googleのプライバシーポリシーおよび関連サービスの規約が適用されます。
+        非パーソナライズ広告を指定し、Publisher first-party IDを無効化している場合でも、一部の識別子などが処理される場合があります。
+        Googleや広告パートナーによるデータの取り扱いには、それぞれのプライバシーポリシーが適用されます。
       </p>
 
-      <h3>4. 広告対応版の同意</h3>
+      <h3>4. 広告に関する同意（Android版・iOS版）</h3>
       <p>
         欧州経済領域（EEA）、英国、スイスなど、同意が必要となる地域では、
-        Google User Messaging Platform（UMP）を利用して、必要に応じて広告や個人データの利用に関する選択肢を表示します。
-        ユーザーは、表示される同意画面から、同意内容を確認・変更できる場合があります。
+        UMPを利用して、広告や個人データの利用について同意または拒否を選べる画面を表示します。
+        アプリの設定に広告のプライバシーオプションが表示される場合は、そこから選択内容を確認・変更できます。
+        広告SDKの初期化と広告リクエストは、UMPが広告リクエストを許可した場合に行います。
       </p>
 
-      <h3>5. トラッキングについて</h3>
-      <p><strong>iOS 1.0.1 Build 10・11</strong>では、ATTの許可を求めません。</p>
+      <h3>5. トラッキング許可（iOS版）</h3>
       <p>
-        <strong>iOS 1.0.1 Build 12以降</strong>では、必要に応じてAppleのApp Tracking Transparency（ATT）を通じてトラッキングの許可を求めます。
+        iOS版では、他社のアプリやウェブサイトをまたぐ広告効果の測定のため、必要に応じてAppleのApp Tracking Transparency（ATT）を通じてトラッキングの許可を求めます。
         許可画面では、許可するか拒否するかを選べます。
         ATTを拒否した場合、Google Mobile Ads SDKは広告リクエストに広告識別子（IDFA）を送信しません。
         ATTを許可しなくても、お手入れ記録の管理やリマインダーの設定など、アプリの主要機能を利用できます。
       </p>
-      <p>
-        iOS 1.0.1 (9)のみは、広告SDKと関連通信経路を除外し、他社横断トラッキングを行いません。広告対応版のデータ処理は、上記の広告説明および広告事業者の方針に従います。
-      </p>
 
       <h3>6. 第三者サービス</h3>
-      <p>Android版、iOS 1.0.1 (8)以前およびiOS 1.0.1 (10)以降の広告対応版では、以下の第三者サービスを利用する場合があります。</p>
+      <p>Android版とiOS版では、広告配信と同意管理に以下の第三者サービスを利用します。</p>
       <ul>
         <li>Google AdMob</li>
         <li>Google User Messaging Platform（UMP）</li>
@@ -182,8 +175,8 @@
 
       <h3>8. データの削除</h3>
       <p>
-        お手入れ記録は端末内に保存されるため、本アプリのデータ削除またはアプリのアンインストールにより削除できます。
-        広告サービス側で処理される情報については、Googleが提供するプライバシー設定等をご利用ください。OSのバックアップに記録が含まれる場合は端末・クラウド側で管理してください。外部リンクを開くとブラウザからサイトへの通信が発生します。OS・App Storeの診断等は各提供者の設定・方針に従います。
+        端末内のお手入れ記録は、Android版ではアプリの保存データの消去またはアンインストール、iOS版ではアプリの削除で消去できます。
+        広告サービス側で処理される情報については、GoogleやOSのプライバシー設定をご利用ください。OSのバックアップに記録が含まれる場合は端末・クラウド側で管理してください。外部リンクを開くとブラウザからサイトへの通信が発生します。OS・App Storeの診断等は各提供者の設定・方針に従います。
       </p>
 
       <h3>9. 本ポリシーの変更</h3>
@@ -226,52 +219,45 @@
         The App does not require a user account and does not provide cloud synchronization.
       </p>
 
-      <h3>iOS 1.0.1 (9) only</h3>
-      <p>Only iOS 1.0.1 (9) displays no ads and does not include Google Mobile Ads SDK or UMP SDK. Ad requests and publisher first-party ID generation paths are excluded. The App has no feature that sends maintenance records, identifiers, location, interactions or diagnostics to us or advertising providers. It does not track users across other companies' apps or websites and does not present an ATT permission prompt. Reminders are scheduled locally and the App does not obtain a push-notification token.</p>
-
-      <h3>Advertising in iOS 1.0.1 Build 10 and later</h3>
-      <p>This iOS version displays Google AdMob banner ads. Every banner request specifies non-personalized ads (NPA), and publisher first-party ID is disabled at app launch. The advertising SDK is initialized and ads are requested only when UMP permits ad requests. Consent, refusal and privacy-option changes are provided where required.</p>
-      <p>Google Mobile Ads SDK and UMP may collect or share coarse location, device-related identifiers, advertising data, app interactions, crash data, performance data and other diagnostics for ad delivery, measurement, fraud prevention, analytics and consent management. NPA and disabling publisher first-party ID do not stop all identifier collection or sharing. Google's and advertising partners' handling of data is governed by their respective privacy policies.</p>
-
-      <h3>3. Advertising on Android and earlier iOS versions</h3>
+      <h3>3. Advertising and Advertising Data</h3>
       <p>
-        Android and iOS 1.0.1 (8) or earlier use Google AdMob to display advertisements.
-        The Google Mobile Ads SDK may automatically collect or process information for purposes such as ad delivery,
-        measurement, analytics, and fraud prevention, including:
+        The Android and iOS versions use Google AdMob banner ads.
+        On <strong>iOS</strong>, the App requests non-personalized ads (NPA) for every banner regardless of your ATT choice and disables publisher first-party ID at launch.
+      </p>
+      <p>
+        The Google Mobile Ads SDK and Google User Messaging Platform (UMP) may collect, process, or share information for purposes such as ad delivery, ad measurement, analytics, fraud prevention, and consent management. This information may include:
       </p>
       <ul>
         <li>IP address</li>
         <li>Device or advertising identifiers</li>
         <li>App usage and interaction information</li>
         <li>Advertisement display and interaction data</li>
-        <li>App and SDK diagnostic or performance information</li>
-        <li>Approximate location inferred from an IP address</li>
+        <li>App or SDK crash data, performance data, and other diagnostic information</li>
+        <li>Approximate location, such as location inferred from an IP address</li>
       </ul>
       <p>
-        Data handled by the Google Mobile Ads SDK is subject to Google's applicable privacy policies and service terms.
+        Some identifiers and other data may still be processed when non-personalized ads are requested and publisher first-party ID is disabled.
+        Google and its advertising partners handle data under their respective privacy policies.
       </p>
 
-      <h3>4. Consent in advertising-supported versions</h3>
+      <h3>4. Advertising Consent (Android and iOS)</h3>
       <p>
         For users in regions where consent is required, including the European Economic Area (EEA),
-        the United Kingdom, and Switzerland, the App uses Google's User Messaging Platform (UMP) where applicable.
-        Users may be shown options to review and manage their choices regarding advertising and the use of personal data.
+        the United Kingdom, and Switzerland, the App uses UMP to present options to give or refuse consent for advertising and the use of personal data.
+        When advertising privacy options are available in the App's settings, you can review or change your choices there.
+        The App initializes the advertising SDK and requests ads only when UMP permits ad requests.
       </p>
 
-      <h3>5. Tracking</h3>
-      <p><strong>iOS 1.0.1 Builds 10 and 11</strong> do not request ATT permission.</p>
+      <h3>5. Tracking Permission (iOS)</h3>
       <p>
-        Starting with <strong>iOS 1.0.1 Build 12</strong>, the App requests tracking permission through Apple’s App Tracking Transparency (ATT) framework when applicable.
+        When applicable, the iOS app uses Apple's App Tracking Transparency (ATT) framework to ask for tracking permission for ad measurement across other companies' apps and websites.
         You can allow or deny tracking when prompted.
         If you deny tracking permission, the Google Mobile Ads SDK does not send the advertising identifier (IDFA) in ad requests.
         Core features, including managing maintenance records and setting reminders, remain available without tracking permission.
       </p>
-      <p>
-        Only iOS 1.0.1 (9) excludes advertising SDKs and related communication paths and does not track users across other companies' apps or websites. Data handling in advertising-supported versions follows the advertising description above and the providers' policies.
-      </p>
 
       <h3>6. Third-party services</h3>
-      <p>Android, iOS 1.0.1 (8) or earlier, and iOS 1.0.1 (10) and later may use the following third-party advertising services:</p>
+      <p>The Android and iOS versions use the following third-party services for advertising and consent management:</p>
       <ul>
         <li>Google AdMob</li>
         <li>Google User Messaging Platform (UMP)</li>
@@ -285,9 +271,8 @@
 
       <h3>8. Data deletion</h3>
       <p>
-        Because home maintenance records are stored locally on the user's device,
-        users can delete those records by clearing the App's data or uninstalling the App.
-        In advertising-supported versions, users may use the privacy controls provided by Google and the relevant operating system. Records may be included in OS backups; manage backups through device or cloud settings. Opening external links causes the browser to communicate with the website. OS and App Store diagnostics follow their providers' settings and policies.
+        To remove local maintenance records on Android, clear the App's storage or uninstall it. On iOS, delete the App.
+        For information handled by advertising services, use Google's privacy controls and the options provided by your operating system. Records may be included in OS backups. You can manage those backups in your device or cloud settings. Opening external links causes the browser to communicate with the website. OS and App Store diagnostics follow their providers' settings and policies.
       </p>
 
       <h3>9. Changes to this Privacy Policy</h3>
