@@ -16,6 +16,12 @@ const descriptions = {
     '「真珠の耳飾りの少女」の上に、曜日と時刻ごとの跡が見えます。',
     '「夜のカフェテラス」に月曜から日曜の一週間の時間が積み重なります。',
     '週が変わると次の名画へ。「神奈川沖浪裏」にも利用時間の跡が残ります。'
+  ],
+  musclepaint: [
+    '筋肉図の胸をタップして記録。鍛えた肩や脚にも色がつきます。',
+    '重さや回数の入力は不要。タップするたびに胸の色が濃くなります。',
+    '部位別のヒートマップで、いつ、どこを鍛えたかを色で振り返れます。',
+    '脚を鍛えた日の記録に「スクワット。今日はゆっくり。」とメモを添えた画面です。'
   ]
 };
 
@@ -32,7 +38,7 @@ function markCurrent() {
 }
 function showGallery(app) {
   const name = app.querySelector('h3').textContent;
-  const subtitle = { tend: 'Tend', bleed: 'Bleed' }[app.id];
+  const subtitle = { tend: 'Tend', bleed: 'Bleed', musclepaint: 'MusclePaint' }[app.id];
   gallery.querySelector('h2').textContent = subtitle ? name + ' / ' + subtitle : name;
   gallery.querySelector('.stores').replaceWith(app.querySelector('.stores').cloneNode(true));
   slides.replaceChildren();
